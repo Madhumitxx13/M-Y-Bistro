@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Luxury brand-mapped shadcn tokens (HSL) */
+    --background: 37 50% 92%; /* #F6EEE1 warm ivory */
+    --foreground: 10 9% 13%; /* #241F1E charcoal */
+
+    --card: 0 0% 100%;
+    --card-foreground: 10 9% 13%;
+
+    --primary: 41 47% 56%; /* #C2A15A antique gold */
+    --primary-foreground: 10 9% 13%;
+
+    --secondary: 37 45% 85%; /* #ECDCC4 champagne */
+    --secondary-foreground: 10 12% 18%;
+
+    --muted: 37 40% 90%;
+    --muted-foreground: 29 16% 42%; /* taupe, darkened for contrast */
+
+    --accent: 346 56% 20%; /* #4E1623 deep burgundy */
+    --accent-foreground: 37 50% 95%;
+
+    --border: 32 22% 74%;
+    --input: 32 22% 74%;
+    --ring: 41 50% 48%;
+
+    --radius: 1rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ivory text-charcoal font-body antialiased;
+    /* Base type scale bumped up for readability */
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.7;
+    background-image:
+      radial-gradient(1100px 560px at 82% -8%, rgba(78, 22, 35, 0.16), transparent 60%),
+      radial-gradient(1000px 520px at -8% 6%, rgba(194, 161, 90, 0.22), transparent 58%),
+      radial-gradient(900px 640px at 50% 118%, rgba(124, 36, 51, 0.12), transparent 62%);
+    background-attachment: fixed;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.125rem; /* 18px on tablet+ */
+    }
+  }
+
+  ::selection {
+    background: rgba(194, 161, 90, 0.55);
+    color: #241f1e;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display text-charcoal;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+  }
+
+  /* Respect reduced-motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(252, 248, 241, 0.62);
+    backdrop-filter: blur(18px) saturate(135%);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+  }
+
+  .glass-dark {
+    background: rgba(36, 31, 30, 0.34);
+    backdrop-filter: blur(16px) saturate(130%);
+    -webkit-backdrop-filter: blur(16px) saturate(130%);
+    border: 1px solid rgba(246, 238, 225, 0.22);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Decorative eyebrow label */
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-sm font-semibold uppercase tracking-[0.3em] text-wine;
+  }
+
+  .section-pad {
+    @apply py-24 md:py-32;
+  }
+}
+
+@layer utilities {
+  /* Fine film grain overlay for editorial texture */
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.45;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .gradient-text {
+    background: linear-gradient(120deg, #7c2433, #a07c36 45%, #4e1623);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gradient-gold {
+    background: linear-gradient(120deg, #d9b878, #c2a15a 45%, #a07c36);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  }
+
+  /* Liquid glass button sheen */
+  .liquid-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+  .liquid-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.5) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+  }
+  .liquid-sheen:hover::after {
+    transform: translateX(120%);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
